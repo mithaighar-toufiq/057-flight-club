@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#057 Flight Club — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a227" stroke-width="3"/><path d="M8 28 L40 14 L31 36 L25 29 Z" fill="#e8c547"/><path d="M25 29 L40 14" stroke="#0a1628" stroke-width="2"/></svg>
+<div><h1><span class="num">#057</span> Flight Club</h1><small>Members, simulated flight deals &amp; price alerts</small></div>
+<span class="badge">Intermediate</span></header>
+<div class="sim">SIMULATED DEALS — every fare here is sample data generated for this demo. Nothing can be booked, no real prices are shown, and alerts are simulated in this page only (no emails are sent).</div>
+<div id="msg" role="alert"></div>
+<nav>
+<button data-tab="deals" class="active">Deals</button>
+<button data-tab="members">Members</button>
+<button data-tab="alerts">Price alerts</button>
+</nav>
+<main>
+<div class="stats">
+<div><b id="stDeals">0</b><span>Active deals</span></div>
+<div><b id="stMembers">0</b><span>Members</span></div>
+<div><b id="stAlerts">0</b><span>Price alerts</span></div>
+<div><b id="stBest">—</b><span>Biggest saving</span></div>
+</div>
+
+<section id="tab-deals">
+<div class="toolbar">
+<input id="dealSearch" placeholder="Search route, city or airline…">
+<select id="dealSort"><option value="discount">Sort: biggest discount</option><option value="priceAsc">Sort: price low to high</option><option value="priceDesc">Sort: price high to low</option><option value="date">Sort: departure date</option></select>
+</div>
+<div class="empty" id="dealsEmpty" hidden>No deals match. Clear the search or add a deal below.</div>
+<div class="grid" id="dealGrid"></div>
+<div class="panel" style="margin-top:16px"><h2 id="dealFormTitle">Add a simulated deal</h2>
+<input type="hidden" id="dId">
+<div class="row">
+<div><label>From (airport code)</label><input id="dFrom" placeholder="HYD" maxlength="3" style="text-transform:uppercase"></div>
+<div><label>To (airport code)</label><input id="dTo" placeholder="DXB" maxlength="3" style="text-transform:uppercase"></div>
+<div><label>Airline (sample name)</label><input id="dAirline" placeholder="Sample Airways"></div>
+<div><label>Departure date</label><input type="date" id="dDate"></div>
+<div><label>Deal price (₹)</label><input type="number" id="dPrice" min="1" placeholder="8999"></div>
+<div><label>Usual price (₹)</label><input type="number" id="dWas" min="1" placeholder="14999"></div>
+</div>
+<button id="dealSave">Save deal</button><button class="ghost" id="dealCancel">Cancel edit</button>
+</div>
+</section>
+
+<section id="tab-members" hidden>
+<div class="panel"><h2>Club members</h2>
+<div class="empty" id="membersEmpty" hidden>No members yet — add the first member below.</div>
+<table id="membersTable"><thead><tr><th>Name</th><th>Email</th><th>Home airport</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="membersBody"></tbody></table>
+</div>
+<div class="panel"><h2 id="memberFormTitle">Add member</h2>
+<input type="hidden" id="mId">
+<div class="row">
+<div><label>Full name</label><input id="mName" placeholder="e.g. Ayesha Khan"></div>
+<div><label>Email</label><input id="mEmail" placeholder="name@example.com"></div>
+<div><label>Home airport code</label><input id="mHome" placeholder="HYD" maxlength="3" style="text-transform:uppercase"></div>
+</div>
+<button id="memberSave">Save member</button><button class="ghost" id="memberCancel">Cancel edit</button>
+<small style="display:block;margin-top:8px;color:#94a3b8">Member details stay in this browser's localStorage only — they are never transmitted.</small>
+</div>
+</section>
+
+<section id="tab-alerts" hidden>
+<div class="panel"><h2>Create a price alert (simulated)</h2>
+<div class="row">
+<div><label>Member</label><select id="aMember"></select></div>
+<div><label>From</label><input id="aFrom" placeholder="HYD" maxlength="3" style="text-transform:uppercase"></div>
+<div><label>To</label><input id="aTo" placeholder="DXB" maxlength="3" style="text-transform:uppercase"></div>
+<div><label>Alert me at or below (₹)</label><input type="number" id="aMax" min="1" placeholder="10000"></div>
+</div>
+<button id="alertSave">Create alert</button>
+<button class="ghost" id="checkAlerts">Check alerts against deals now</button>
+</div>
+<div class="panel"><h2>Your alerts</h2>
+<div class="empty" id="alertsEmpty" hidden>No price alerts yet.</div>
+<table id="alertsTable"><thead><tr><th>Member</th><th>Route</th><th>Target</th><th>Status</th><th>Actions</th></tr></thead><tbody id="alertsBody"></tbody></table>
+</div>
+<div class="panel"><h2>Simulated alert notifications</h2>
+<div class="empty" id="notifEmpty">No notifications yet. Create an alert, then press “Check alerts”.</div>
+<div id="notifList"></div>
+</div>
+</section>
+
+<button class="ghost" id="resetDemo">Reset demo data</button>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
